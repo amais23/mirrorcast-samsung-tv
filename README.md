@@ -1,83 +1,85 @@
 # MirrorCast for Samsung Tizen 2.3 TV
 
-針對 **2015 Samsung 4K 智慧電視（UA48JU6000 / Tizen 2.3）** 打造的低延遲無線螢幕投影完整方案，支援從 **macOS（Apple Silicon / Intel）** 與 **Android（Galaxy S24）** 雙平台一鍵投影，並具備 **全自動搜尋連線（免填 IP、免選來源）** 與 **免開電視 App 的 DLNA 備援模式**。
+**English** | [繁體中文](README.zh-TW.md)
+
+A complete low-latency wireless screen-mirroring ecosystem built for **2015 Samsung 4K Smart TVs (`UA48JU6000` / Tizen 2.3)**, supporting one-tap casting from both **macOS (Apple Silicon / Intel)** and **Android (Galaxy S24)** with **zero-touch LAN auto-discovery** (no manual IP entry or source switching) and a **zero-TV-app DLNA fallback** supporting up to 4K/3K.
 
 ---
 
-## 架構總覽
+## Architecture Overview
 
 ```text
 ┌──────────────────────────────┐        ┌─────────────────────────────────────────┐
 │ Mac (MirrorCast.app v2.1.2)  │        │  2015 Samsung UA48JU6000 (Tizen 2.3)    │
 │ ScreenCaptureKit (sRGB/709)  │        │                                         │
-│ VideoToolbox H.264 + AAC     ├─ WS ──▶│  MirrorCast 接收器 v2.1.3 (.wgt)         │
-│ /mc-ping + :8790/ws-fmp4-av  │ ~0.9s  │  純 ES5 ISO BMFF 雙軌拆流 + 雙 SB MSE    │
-└──────────────────────────────┘        │  自動搜尋 / 0.75s 同步 / 卡頓自動恢復     │
+│ VideoToolbox H.264 + AAC     ├─ WS ──▶│  MirrorCast Receiver v2.1.3 (.wgt)      │
+│ /mc-ping + :8790/ws-fmp4-av  │ ~0.9s  │  Pure-ES5 ISO BMFF split + dual SB MSE  │
+└──────────────────────────────┘        │  Auto-discovery / 0.75s sync / recovery │
                                         └─────────────────────────────────────────┘
 ┌──────────────────────────────┐                        ▲
 │ Galaxy S24 (APK v2.1.3)      │                        │
 │ MediaProjection + GL 16:9    ├─ WS ───────────────────┘
-│ MediaCodec 16M CBR + AAC     │ ~0.9s  (亦可切換 DLNA HTTP M2TS 25M/35M CBR)
-│ /mc-ping + :8790/ws-fmp4-av  │        (免開電視 App，約 2.5–3s，支援 4K/3K)
+│ MediaCodec 16M CBR + AAC     │ ~0.9s  (Or switch to DLNA HTTP M2TS 25M/35M CBR)
+│ /mc-ping + :8790/ws-fmp4-av  │        (No TV app needed, ~2.5–3s, up to 4K/3K)
 └──────────────────────────────┘
 ```
 
 ---
 
-## 版本與特色
+## Versions & Features
 
-| 模組 | 版本 | 目錄 | 核心特色 |
+| Component | Version | Directory | Highlights |
 |---|---|---|---|
-| **macOS 發射端** | `v2.1.2` | [`macos/`](macos/) | `ScreenCaptureKit` 原生系統畫面與聲音、`sRGB + BT.709` 色彩校正、`h264_videotoolbox -q:v 72 -g 6` 固定品質無文字抖動、開啟自動開始投影、阻止螢幕休眠、保留 DLNA 4K/3K 模式 |
-| **Android 發射端（Galaxy S24）** | `v2.1.3` | [`android/`](android/) | `MediaProjection` + OpenGL 16:9 裁切、內部聲音 AAC 48kHz、`16M CBR` + `KEY_I_FRAME_INTERVAL=0.2f` 穩流防暴衝、`BT.709 / Limited Range / SDR`、Wi-Fi IP 精準偵測、`SCREEN_DIM_WAKE_LOCK` + `WIFI_MODE_FULL_LOW_LATENCY` |
-| **Tizen 2.3 電視接收端** | `v2.1.3` | [`tizen/`](tizen/) | 嚴格 ES5 ISO BMFF 雙軌拆流（獨立 H.264 / AAC `SourceBuffer`，解決 Tizen 2.3 混流靜音）、`tfdt` 歸零、開機自動搜尋區網免填 IP、自動偵測變速追趕、`0.75s` 門檻 80ms 快速同步、緩衝耗盡 1fps 自動恢復 |
+| **macOS Sender** | `v2.1.2` | [`macos/`](macos/) | Native `ScreenCaptureKit` video + system audio, `sRGB + BT.709` color accuracy, shimmer-free constant-quality `h264_videotoolbox -q:v 72 -g 6`, auto-start on launch, display sleep prevention, DLNA 4K/3K fallback intact |
+| **Android Sender (Galaxy S24)** | `v2.1.3` | [`android/`](android/) | `MediaProjection` + OpenGL 16:9 crop, internal AAC 48kHz audio, burst-free `16M CBR` + `KEY_I_FRAME_INTERVAL=0.2f`, explicit `BT.709 / Limited Range / SDR` metadata, fixed Wi-Fi LAN IP detection, `SCREEN_DIM_WAKE_LOCK` + `WIFI_MODE_FULL_LOW_LATENCY` |
+| **Tizen 2.3 TV Receiver** | `v2.1.3` | [`tizen/`](tizen/) | Strict ES5 ISO BMFF splitter feeding independent H.264 & AAC `SourceBuffer`s (fixes silent muxed audio on Tizen 2.3), `tfdt` zero-rebase, LAN auto-discovery, fixed-rate `playbackRate` detection, `0.75s` fast auto-sync, underrun / 1-fps auto-recovery |
 
 ---
 
-## 日常使用方式（全自動免填 IP）
+## Everyday Usage (Zero-Touch Auto-Connect)
 
-1. **電視**：打開 **MirrorCast 接收器**（自動進入搜尋待命畫面；按 **OK** 可切手動選單，投影中按 **右鍵** 可隨時手動同步即時，按 **OK / 0** 顯示或隱藏左上角 HUD）。
-2. **Mac**：打開 **MirrorCast**（首次需點選單列「開始投影」並允許螢幕錄製權限；之後重開 App 會**零點擊自動開始**，電視 1 秒內自動接上）。
-3. **Galaxy S24**：打開 **MirrorCast**，自動彈出授權後按 **「立即開始」**，電視 1–2 秒內自動接上。
-4. **切換裝置**：停止目前發射端、啟動另一台，電視會在 1–2 秒內自動切換過去。
+1. **TV**: Open **MirrorCast Receiver**. It immediately starts scanning your LAN for active senders. *(Press **OK** for manual settings; while casting, press **Right** for instant live-edge sync, or **OK / 0** to toggle the HUD.)*
+2. **Mac**: Open **MirrorCast**. *(First launch only: click "Start Mirroring" in the menu bar and grant Screen Recording permission. Subsequent launches auto-start with zero clicks and connect in ~1s.)*
+3. **Galaxy S24**: Open **MirrorCast** and tap **Start now** on the auto-prompted capture dialog. The TV connects automatically within ~1–2s.
+4. **Switching Devices**: Stop the active sender and start the other — the TV automatically returns to discovery and switches over in ~1–2s.
 
-### 實測最佳化建議
-- **消除黑字白色描邊**：在 Samsung 電視開啟 **MENU → 影像 → 清晰度（Sharpness）調成 `0`**，並關閉「數位雜訊濾波 / MPEG 雜訊濾波」。
-- **省電投影**：Mac 投影時可直接把筆電螢幕亮度按到 **0（熄滅背光）**；S24 會自動微暗螢幕並防止休眠鎖屏；電視畫面仍維持 100% 滿亮度。
-- **需要 2K / 4K 原生解析度時**：請改用 **📺 電視內建 DLNA 模式（~2.5–3s）**（2015 Tizen 2.3 網頁 MSE 硬體上限為 `1080p 30fps`，DLNA 原生播放器可解到 4K/3K）。
+### Recommended Settings & Power-Saving Tips
+- **Remove white halos around black text**: On the Samsung TV, set **MENU → Picture → Sharpness (`清晰度`) to `0`** and turn off Digital Clean View / MPEG Noise Filter.
+- **Save battery while casting**: You can turn MacBook Air screen brightness all the way down to **0 (backlight off)**; Galaxy S24 automatically dims the OLED while preventing screen lock. The TV stream stays at **100% full brightness**.
+- **Need native 2K / 4K sharpness?**: Use the **📺 Built-in DLNA mode (~2.5–3s)** — 2015 Tizen 2.3 WebKit MSE hardware-caps at `1080p 30fps`, whereas the native DLNA player handles up to 4K/3K (H.264 Level 5.1).
 
 ---
 
-## 編譯方式
+## Downloads & Building
 
-預先打包好的安裝檔可至本 Repo 的 **GitHub Releases (`v2.1.3`)** 直接下載：
-- `MirrorCast-2.1.2.dmg`（macOS Universal Binary：`arm64` + `x86_64`，需安裝 Homebrew `ffmpeg`）
-- `MirrorCast-S24.apk`（Android 10+ / API 29+）
-- `MirrorCastReceiver.wgt`（使用 Apps2Samsung 安裝至開啟 Developer Mode 的 Samsung Tizen 2.3 電視）
+Prebuilt binaries are available on the **[GitHub Releases (`v2.1.3`)](https://github.com/amais23/mirrorcast-samsung-tv/releases/tag/v2.1.3)** page:
+- `MirrorCast-2.1.2.dmg` — macOS Universal Binary (`arm64` + `x86_64`, requires Homebrew `ffmpeg`)
+- `MirrorCast-S24.apk` — Android 10+ (API 29+)
+- `MirrorCastReceiver.wgt` — Sideload via **Apps2Samsung** to a Samsung Tizen 2.3 TV with Developer Mode enabled
 
-自行編譯：
+Build from source:
 
 ```bash
 # macOS (Swift + Universal Binary)
 cd macos && ./build.sh
 
-# Android (需 Android SDK 34 + OpenJDK 17，免 Gradle / Android Studio)
+# Android (requires Android SDK 34 + OpenJDK 17; no Gradle / Android Studio needed)
 cd android && ./build.sh
 
-# Tizen 2.3 電視接收器 (需 node 檢查嚴格 ES5)
+# Tizen 2.3 TV Receiver (requires node for strict ES5 verification)
 cd tizen && chmod +x build.sh && ./build.sh
 ```
 
 ---
 
-## 技術紀錄
+## Technical Notes
 
-完整的實測踩坑紀錄、Tizen 2.3 WebKit MSE 限制、色彩與碼率量化數據請見：
-👉 [`docs/TECHNICAL_NOTES.md`](docs/TECHNICAL_NOTES.md)
+For full empirical findings, Tizen 2.3 WebKit MSE quirks, bitrate/PSNR benchmarks, P3→sRGB color fixes, Qualcomm I-frame tuning, and the `/mc-ping` discovery protocol, see:
+👉 [`docs/TECHNICAL_NOTES.md`](docs/TECHNICAL_NOTES.md) *(Traditional Chinese)*
 
 ---
 
-## 授權與致謝
+## License & Credits
 
-- `macos/` 基於開源專案 [`greensteindesign/mirrorcast-macos`](https://github.com/greensteindesign/mirrorcast-macos) 修改，維持原授權 **PolyForm Noncommercial License 1.0.0**（詳見 [`macos/LICENSE.md`](macos/LICENSE.md)）。
-- `android/` 與 `tizen/` 為搭配本方案撰寫之獨立實作，供個人非商業研究與使用。
+- `macos/` is derived from [`greensteindesign/mirrorcast-macos`](https://github.com/greensteindesign/mirrorcast-macos) and remains licensed under the **PolyForm Noncommercial License 1.0.0** (see [`macos/LICENSE.md`](macos/LICENSE.md)).
+- `android/` and `tizen/` are standalone implementations written to pair with it for personal, noncommercial research and use.
