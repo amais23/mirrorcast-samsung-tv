@@ -4,6 +4,9 @@
 
 A complete low-latency wireless screen-mirroring ecosystem built for **2015 Samsung 4K Smart TVs (`UA48JU6000` / Tizen 2.3)**, supporting one-tap casting from both **macOS (Apple Silicon / Intel)** and **Android (Galaxy S24)** with **zero-touch LAN auto-discovery** (no manual IP entry or source switching) and a **zero-TV-app DLNA fallback** supporting up to 4K/3K.
 
+> [!NOTE]
+> If your Samsung TV's built-in **Smart View / Miracast / AirPlay** already works reliably, using the native feature is usually a simpler and better option (lower latency and zero sideloading). This project specifically exists for older TVs like the 2015 `UA48JU6000` where Smart View / Wi-Fi Direct discovery is broken or unstable, and for casting from macOS without AirPlay support.
+
 ---
 
 ## Architecture Overview

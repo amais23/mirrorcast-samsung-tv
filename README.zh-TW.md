@@ -4,6 +4,9 @@
 
 針對 **2015 Samsung 4K 智慧電視（UA48JU6000 / Tizen 2.3）** 打造的低延遲無線螢幕投影完整方案，支援從 **macOS（Apple Silicon / Intel）** 與 **Android（Galaxy S24）** 雙平台一鍵投影，並具備 **全自動搜尋連線（免填 IP、免選來源）** 與 **免開電視 App 的 DLNA 備援模式**。
 
+> [!NOTE]
+> 如果你的 Samsung 電視內建的 **Smart View / Miracast / AirPlay** 可以正常穩定連線，直接用原廠功能通常是更好、更簡單的方案（延遲更低、也不用側載 App）。本專案主要是為了解決如 2015 `UA48JU6000` 這類老電視 Smart View / Wi-Fi Direct 搜尋失敗或不穩定，以及 macOS 無法使用 AirPlay 的情境。
+
 ---
 
 ## 架構總覽
