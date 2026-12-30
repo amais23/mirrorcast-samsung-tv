@@ -1,0 +1,19 @@
+# Build outputs & packages
+build/
+dist/
+*.apk
+*.idsig
+*.wgt
+*.dmg
+*.zip
+
+# Signing keys & secrets
+*.keystore
+*.jks
+*.p12
+
+# OS / temp / logs
+.DS_Store
+__pycache__/
+*.pyc
+*.log

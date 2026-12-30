@@ -1,0 +1,266 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background-color: #0f1115;
+    color: #f1f5f9;
+    font-family: "SamsungOne", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+
+#av-player {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 1;
+    background-color: transparent;
+}
+
+.player-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 2;
+    background-color: #000000;
+}
+
+#mse-video {
+    object-fit: contain;
+}
+
+#menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 10;
+    background-color: #0f1115;
+    padding: 64px 110px 48px 110px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.title {
+    font-size: 44px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #94a3b8;
+}
+
+.form {
+    margin-bottom: 20px;
+}
+
+.row {
+    background-color: #1a1f29;
+    border: 4px solid #262d3b;
+    border-radius: 18px;
+    padding: 16px 28px;
+    margin-bottom: 14px;
+}
+
+.row.focused {
+    border-color: #4ade80;
+    background-color: #1f2735;
+}
+
+.row-label {
+    font-size: 24px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+#host-input,
+#url-input {
+    width: 100%;
+    height: 64px;
+    font-size: 32px;
+    color: #ffffff;
+    background-color: #0f131b;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 0 20px;
+    outline: none;
+}
+
+.selector {
+    font-size: 34px;
+    font-weight: bold;
+    color: #4ade80;
+    padding: 8px 0;
+}
+
+.btn-row {
+    padding: 0;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn-row.focused {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn {
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #08110a;
+    background-color: #4ade80;
+    border: 5px solid transparent;
+    border-radius: 18px;
+    padding: 24px 0;
+}
+
+.btn-row.focused .btn {
+    border-color: #ffffff;
+}
+
+.btn.stopping {
+    background-color: #f87171;
+    color: #1a0707;
+}
+
+.log-panel {
+    background-color: #12161e;
+    border: 2px solid #262d3b;
+    border-radius: 16px;
+    padding: 16px 26px;
+    height: 210px;
+    overflow: hidden;
+}
+
+.log-title {
+    font-size: 22px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+#log-box {
+    font-size: 24px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.footer {
+    position: absolute;
+    left: 110px;
+    right: 110px;
+    bottom: 36px;
+    font-size: 22px;
+    color: #64748b;
+    text-align: center;
+}
+
+#hud {
+    position: absolute;
+    left: 36px;
+    top: 32px;
+    z-index: 20;
+    background-color: rgba(15, 17, 21, 0.72);
+    border: 2px solid rgba(74, 222, 128, 0.7);
+    border-radius: 14px;
+    padding: 16px 24px;
+    font-size: 24px;
+    line-height: 1.45;
+    color: #f8fafc;
+}
+
+#hud-mode {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+#hud-hint {
+    margin-top: 4px;
+    font-size: 20px;
+    color: #cbd5e1;
+}
+
+#scan-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 12;
+    background-color: #0f1115;
+    padding-top: 250px;
+}
+
+.scan-card {
+    width: 1280px;
+    margin: 0 auto;
+    background-color: #161b24;
+    border: 3px solid #2b3547;
+    border-radius: 26px;
+    padding: 72px 84px;
+    text-align: center;
+}
+
+.scan-badge {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.14);
+    border: 2px solid rgba(74, 222, 128, 0.45);
+    border-radius: 999px;
+    padding: 8px 26px;
+    margin-bottom: 34px;
+}
+
+.scan-title {
+    font-size: 50px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+.scan-detail {
+    font-size: 30px;
+    color: #cbd5e1;
+    margin-bottom: 28px;
+}
+
+.scan-known {
+    font-size: 24px;
+    color: #38bdf8;
+    margin-bottom: 42px;
+    min-height: 32px;
+}
+
+.scan-hint {
+    font-size: 24px;
+    color: #64748b;
+}
+
+.auto-btn {
+    background-color: #38bdf8;
+    color: #06131d;
+}

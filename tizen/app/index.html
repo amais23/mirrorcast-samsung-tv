@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080, user-scalable=no" />
+    <title>MirrorCast 接收器</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+</head>
+
+<body>
+    <video id="mse-video" class="player-layer hidden" autoplay="autoplay"></video>
+
+    <div id="hud" class="hidden">
+        <div id="hud-mode">MirrorCast 超低延遲接收中</div>
+        <div id="hud-state">狀態：就緒</div>
+        <div id="hud-time">資訊：-</div>
+        <div id="hud-hint">按 OK / 0 顯示或隱藏 · 右鍵同步即時 · 返回鍵停止</div>
+    </div>
+
+    <div id="scan-overlay">
+        <div class="scan-card">
+            <div class="scan-badge">MirrorCast v2.1.3</div>
+            <div id="scan-status" class="scan-title">正在自動搜尋區網內的 Mac / Galaxy S24…</div>
+            <div id="scan-detail" class="scan-detail">只要在 Mac 或手機開啟 MirrorCast，畫面就會自動出現</div>
+            <div id="scan-known" class="scan-known"></div>
+            <div class="scan-hint">按 OK 進入手動設定 · 按返回鍵離開</div>
+        </div>
+    </div>
+
+    <div id="menu" class="hidden">
+        <div class="header">
+            <div class="title">MirrorCast 電視接收器 v2.1.3</div>
+            <div class="subtitle">手動設定 · 支援 Mac 與 Galaxy S24</div>
+        </div>
+
+        <div class="form">
+            <div id="row-auto" class="row btn-row focused">
+                <div id="btn-auto" class="btn auto-btn">⚡ 回到自動搜尋連線</div>
+            </div>
+
+            <div id="row-0" class="row">
+                <div class="row-label">來源裝置（左右鍵或數字 1 / 2 切換）</div>
+                <div id="source-value" class="selector">◀  [1/2] Mac 電腦  ▶</div>
+            </div>
+
+            <div id="row-1" class="row">
+                <div class="row-label">發射端位址（IP:埠）</div>
+                <input id="host-input" type="text" value="192.168.0.244:8790" />
+            </div>
+
+            <div id="row-2" class="row btn-row">
+                <div id="btn-play" class="btn">手動開始接收投影</div>
+            </div>
+        </div>
+
+        <div class="log-panel">
+            <div class="log-title">連線狀態</div>
+            <div id="log-box">就緒。</div>
+        </div>
+
+        <div class="footer">方向鍵上下：移動焦點 · 左右鍵 / 1–2：切換裝置 · OK：確定 · 返回：回自動搜尋</div>
+    </div>
+
+    <script type="text/javascript" src="app.js"></script>
+</body>
+
+</html>
