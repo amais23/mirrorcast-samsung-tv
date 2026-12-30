@@ -84,5 +84,6 @@ cd tizen && chmod +x build.sh && ./build.sh
 
 ## 授權與致謝
 
+- `android/`、`tizen/`、`docs/` 與根目錄檔案採用 **MIT License**（詳見 [`LICENSE.md`](LICENSE.md)）。
 - `macos/` 基於開源專案 [`greensteindesign/mirrorcast-macos`](https://github.com/greensteindesign/mirrorcast-macos) 修改，維持原授權 **PolyForm Noncommercial License 1.0.0**（詳見 [`macos/LICENSE.md`](macos/LICENSE.md)）。
-- `android/` 與 `tizen/` 為搭配本方案撰寫之獨立實作，供個人非商業研究與使用。
+- **免責聲明**：本專案為獨立非官方開源作品，與 Samsung Electronics、Apple 或 Google 無任何關聯、背書或贊助關係。*Samsung*、*Tizen*、*Smart View* 與 *Galaxy* 為三星電子商標；*macOS* 與 *AirPlay* 為 Apple Inc. 商標；*Android* 為 Google LLC 商標。
